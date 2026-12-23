@@ -4,7 +4,7 @@ Shared Claude Code tooling for the team. Installs skills, conventions, and hooks
 
 ## What's included
 
-- **Skills** — `/review-code`, `/review-security`, `/generate-pr`, `/handoff`, `/session-summary`, `/clickup-plans`, `/clickup-interview`, plus `mindtwo-branding` (auto-activates when styling client- or team-facing deliverables such as Artifacts, reports, and PDF templates with the mindtwo corporate identity)
+- **Skills** — `/review-security`, `/generate-pr`, `/handoff`, `/session-summary`, `/clickup-plans`, `/clickup-interview`, plus `mindtwo-branding` (auto-activates when styling client- or team-facing deliverables such as Artifacts, reports, and PDF templates with the mindtwo corporate identity)
 - **CLAUDE.md** — Team conventions (code philosophy, architecture patterns, security rules) installed at `~/.claude/CLAUDE.md`, applying to all projects
 - **Hooks** — SessionStart update checker, and a PostToolUse nudge to publish finished plans to ClickUp
 
@@ -30,6 +30,12 @@ skills/clickup-plans/scripts/clickup-plan-hook.test.sh
 
 The PostToolUse hook only reaches these scripts via `install.sh`. The npx path installs
 skills but no hooks, so plans there need publishing by invoking the skill directly.
+
+## Code review
+
+`/mindtwo-dev:review-code` and `/mindtwo-dev:resolve-findings` come from the
+[`mindtwo-dev`](https://github.com/mindtwo/claude-plugins/tree/main/plugins/mindtwo-dev) plugin,
+which everyone gets through the mindtwo organization on claude.ai. agent-tooling doesn't install it.
 
 ## Install
 

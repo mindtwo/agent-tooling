@@ -91,6 +91,14 @@ install_skills() {
     if [[ $changed -eq 0 ]]; then ok "Skills up to date"; fi
 }
 
+# review-code moved into the mindtwo-dev plugin. Runs before install_skills, so the marker
+# only exists when an earlier agent-tooling install put the skill there.
+remove_retired_skills() {
+    [[ -f "$SKILLS_DST/.managed-by-agent-tooling" && -d "$SKILLS_DST/review-code" ]] || return 0
+    rm -rf "$SKILLS_DST/review-code"
+    ok "Removed skill review-code (now the mindtwo-dev plugin)"
+}
+
 # ── CLAUDE.md ────────────────────────────────────────────────────────────────
 
 install_claude_md() {
@@ -192,6 +200,7 @@ cmd_install() {
 
     check_prereqs || { echo ""; err "Fix the above issues and re-run."; exit 1; }
 
+    remove_retired_skills
     install_skills
     install_claude_md
     install_hooks

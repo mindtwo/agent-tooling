@@ -5,7 +5,6 @@ Shared Claude Code tooling for the team. Installs skills, conventions, and hooks
 ## What's included
 
 - **Skills** — `/review-security`, `/generate-pr`, `/handoff`, `/session-summary`, `/clickup-plans`, `/clickup-interview`, plus `mindtwo-branding` (auto-activates when styling client- or team-facing deliverables such as Artifacts, reports, and PDF templates with the mindtwo corporate identity)
-- **Plugins** — [`mindtwo-review`](https://github.com/mindtwo/claude-plugins/tree/main/plugins/mindtwo-review) from the mindtwo marketplace: `/mindtwo-review:review-code` and `/mindtwo-review:resolve-findings`
 - **CLAUDE.md** — Team conventions (code philosophy, architecture patterns, security rules) installed at `~/.claude/CLAUDE.md`, applying to all projects
 - **Hooks** — SessionStart update checker, and a PostToolUse nudge to publish finished plans to ClickUp
 
@@ -34,10 +33,9 @@ skills but no hooks, so plans there need publishing by invoking the skill direct
 
 ## Code review
 
-`install.sh` installs the `mindtwo-review` plugin through the `claude` CLI (the private
-`mindtwo/claude-plugins` marketplace needs GitHub access via SSH or `gh auth setup-git`).
-With the npx path, install it manually: `/plugin marketplace add mindtwo/claude-plugins`,
-then `/plugin install mindtwo-review@mindtwo-marketplace`.
+`/mindtwo-dev:review-code` and `/mindtwo-dev:resolve-findings` come from the
+[`mindtwo-dev`](https://github.com/mindtwo/claude-plugins/tree/main/plugins/mindtwo-dev) plugin,
+which everyone gets through the mindtwo organization on claude.ai. agent-tooling doesn't install it.
 
 ## Install
 

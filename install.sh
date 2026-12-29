@@ -91,12 +91,17 @@ install_skills() {
     if [[ $changed -eq 0 ]]; then ok "Skills up to date"; fi
 }
 
-# review-code moved into the mindtwo-dev plugin. Runs before install_skills, so the marker
-# only exists when an earlier agent-tooling install put the skill there.
+# The mindtwo-dev plugin covers these skills. Runs before install_skills, so the marker
+# only exists when an earlier agent-tooling install put them there.
 remove_retired_skills() {
-    [[ -f "$SKILLS_DST/.managed-by-agent-tooling" && -d "$SKILLS_DST/review-code" ]] || return 0
-    rm -rf "$SKILLS_DST/review-code"
-    ok "Removed skill review-code (now the mindtwo-dev plugin)"
+    [[ -f "$SKILLS_DST/.managed-by-agent-tooling" ]] || return 0
+
+    local skill_name
+    for skill_name in review-code review-security; do
+        [[ -d "$SKILLS_DST/$skill_name" ]] || continue
+        rm -rf "${SKILLS_DST:?}/$skill_name"
+        ok "Removed skill $skill_name (now in the mindtwo-dev plugin)"
+    done
 }
 
 # ── CLAUDE.md ────────────────────────────────────────────────────────────────

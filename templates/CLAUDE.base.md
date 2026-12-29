@@ -78,7 +78,7 @@ These rules apply to every project regardless of age or architecture.
 
 ## Code Review (Always Apply)
 
-Before opening a PR, run `/mindtwo-dev:review-code` (then `/mindtwo-dev:resolve-findings`) and `/review-security`. Ensure all tests pass and linting passes (using whatever tool the project uses).
+Before opening a PR, run `/mindtwo-dev:review-code` and `/mindtwo-dev:security-audit branch`, each followed by `/mindtwo-dev:resolve-findings` (for the audit with `.security-audit` as its argument). Ensure all tests pass and linting passes (using whatever tool the project uses).
 
 ---
 
